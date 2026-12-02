@@ -67,8 +67,8 @@ const iconsMap: Record<string, any> = allIcons;
 const LegacyTypeIcon: React.FC<LegacyTypeIconProps> = props => {
   const { type, theme } = props;
 
+  const themeInName = getThemeFromTypeName(type);
   if (theme) {
-    const themeInName = getThemeFromTypeName(type);
     warning(
       !themeInName || theme === themeInName,
       'Icon',
@@ -78,7 +78,7 @@ const LegacyTypeIcon: React.FC<LegacyTypeIconProps> = props => {
   }
   const computedType = withThemeSuffix(
     removeTypeTheme(alias(type)),
-    theme || 'outlined',
+    themeInName || theme || 'outlined',
   );
   const targetIconComponent = iconsMap[computedType];
   warning(
